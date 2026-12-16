@@ -62,8 +62,12 @@ public class Main {
 
             System.out.print("Guess a letter: ");
             char guess = scanner.next().toLowerCase().charAt(0);
+            System.out.println();
 
-            if (word.indexOf(guess) >= 0){
+            if(!Character.isLetter(guess)){
+                System.out.println(guess + " is not a letter\n");
+            }
+            else if (word.indexOf(guess) >= 0){
                 System.out.println("Correct guess!\n");
 
                 for(int i = 0; i < word.length(); i++){
