@@ -32,6 +32,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         ArrayList<Character> wordState = new ArrayList<>();
         int wrongGuesses = 0;
+        ArrayList<Character> wrongChar = new ArrayList<>();
 
         for (int i = 0; i < word.length(); i++) {
             wordState.add('_');
@@ -51,6 +52,13 @@ public class Main {
                 System.out.print(c + " ");
             }
             System.out.println();
+            if(!(wrongChar.size() == 0)){
+                System.out.print("Wrong guesses: ");
+                for(char c : wrongChar){
+                    System.out.print(c + " ");
+                }
+                System.out.println();
+            }
 
             System.out.print("Guess a letter: ");
             char guess = scanner.next().toLowerCase().charAt(0);
@@ -74,6 +82,9 @@ public class Main {
             else{
                 wrongGuesses++;
                 System.out.println("Wrong guess\n");
+                if(!wrongChar.contains(guess)){
+                    wrongChar.add(guess);
+                }
             }
         }
 
