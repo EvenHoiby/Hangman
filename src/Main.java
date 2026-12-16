@@ -40,6 +40,13 @@ public class Main {
                         wordState.set(i, guess);
                     }
                 }
+
+                if(!wordState.contains('_')){
+                    System.out.println(getHangmanArt(wrongGuesses));
+                    System.out.println("YOU WIN!");
+                    System.out.println("The word was: " + word);
+                    break;
+                }
             }
             else{
                 wrongGuesses++;
@@ -58,39 +65,60 @@ public class Main {
     static String getHangmanArt(int wrongGuesses) {
         return switch (wrongGuesses){
             case 0 -> """
-                    
-                    
-                    
+                       _____
+                       |   |
+                       |
+                       |
+                       |
+                       |
                       """;
             case 1 -> """
-                       O
-                    
-                    
+                       _____
+                       |   |
+                       |   O
+                       |
+                       |
+                       |
                       """;
             case 2 -> """
-                       O
+                       _____
+                       |   |
+                       |   O
+                       |   |
                        |
-                    
+                       |
                       """;
             case 3 -> """
-                       O
-                      /|
-                    
+                       _____
+                       |   |
+                       |   O
+                       |  /|
+                       |
+                       |
                       """;
             case 4 -> """
-                       O
-                      /|\\
-                    
+                       _____
+                       |   |
+                       |   O
+                       |  /|\\
+                       |
+                       |
                       """;
             case 5 -> """
-                       O
-                      /|\\
-                      /
+                       _____
+                       |   |
+                       |   O
+                       |  /|\\
+                       |  /
+                       |
                       """;
             case 6 -> """
-                       O
-                      /|\\
-                      / \\
+                       _____
+                       |   |
+                       |   O
+                       |  /|\\
+                       |  / \\
+                       |
                       """;
             default -> "";
         };
