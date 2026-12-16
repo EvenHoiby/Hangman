@@ -52,7 +52,7 @@ public class Main {
                 System.out.print(c + " ");
             }
             System.out.println();
-            if(!(wrongChar.size() == 0)){
+            if(!(wrongChar.isEmpty())){
                 System.out.print("Wrong guesses: ");
                 for(char c : wrongChar){
                     System.out.print(c + " ");
