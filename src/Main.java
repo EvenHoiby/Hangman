@@ -1,9 +1,10 @@
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
     static void main (String[] args) {
-        String word = "Obama";
+        String word = "obama";
 
         Scanner scanner = new Scanner(System.in);
         ArrayList<Character> wordState = new ArrayList<>();
@@ -17,10 +18,33 @@ public class Main {
         System.out.println("Welcome to Java Hangman!");
         System.out.println("************************");
 
-        System.out.print("Word: ");
+        while(wrongGuesses < 6){
 
-        for (char c : wordState) {
-            System.out.print(c + " ");
+            System.out.print(getHangmanArt(wrongGuesses));
+
+            System.out.print("Word: ");
+
+            for (char c : wordState) {
+                System.out.print(c + " ");
+            }
+            System.out.println();
+
+            System.out.print("Guess a letter: ");
+            char guess = scanner.next().toLowerCase().charAt(0);
+
+            if (word.indexOf(guess) >= 0){
+                System.out.println("Correct guess!\n");
+
+                for(int i = 0; i < word.length(); i++){
+                    if(word.charAt(i) == guess){
+                        wordState.set(i, guess);
+                    }
+                }
+            }
+            else{
+                wrongGuesses++;
+                System.out.println("Wrong guess\n");
+            }
         }
 
         scanner.close();
