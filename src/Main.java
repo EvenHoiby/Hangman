@@ -79,12 +79,12 @@ public class Main {
                     break;
                 }
             }
-            else{
+            else if (wrongChar.contains(guess)) {
+                System.out.println("You already guessed " + guess + "\n");
+            } else {
                 wrongGuesses++;
+                wrongChar.add(guess);
                 System.out.println("Wrong guess\n");
-                if(!wrongChar.contains(guess)){
-                    wrongChar.add(guess);
-                }
             }
         }
 
