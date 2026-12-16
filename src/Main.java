@@ -47,6 +47,12 @@ public class Main {
             }
         }
 
+        if(wrongGuesses >= 6){
+            System.out.println(getHangmanArt(wrongGuesses));
+            System.out.println("GAME OVER!");
+            System.out.println("The word was: " + word);
+        }
+
         scanner.close();
     }
     static String getHangmanArt(int wrongGuesses) {
